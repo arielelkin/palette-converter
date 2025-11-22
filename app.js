@@ -101,7 +101,9 @@ Columns: 0
         validateChannel(r);
         validateChannel(g);
         validateChannel(b);
-        colors.push({ r, g, b, hex: toHex(r, g, b) });
+        const hex = toHex(r, g, b);
+        const name = (match[4] || '').trim() || `#${hex}`;
+        colors.push({ r, g, b, hex, name });
       }
     }
 
@@ -154,7 +156,14 @@ Columns: 0
 
       const info = document.createElement('div');
       info.className = 'info';
-      info.innerHTML = `<span>#${color.hex}</span><span class="rgb">${color.r}, ${color.g}, ${color.b}</span>`;
+      const nameEl = document.createElement('span');
+      nameEl.className = 'name';
+      nameEl.textContent = color.name;
+      const metaEl = document.createElement('span');
+      metaEl.className = 'rgb';
+      metaEl.textContent = `#${color.hex} · ${color.r}, ${color.g}, ${color.b}`;
+      info.appendChild(nameEl);
+      info.appendChild(metaEl);
 
       swatch.appendChild(chip);
       swatch.appendChild(info);
@@ -163,11 +172,21 @@ Columns: 0
   }
 
   function buildAseBlob(palette) {
-    const blockLength = 0x22; // 34 bytes of block data
     const blockTypeColor = 0x0001;
     const headerSize = 12;
-    const perColorSize = 2 + 4 + blockLength; // type + length + data
-    const buffer = new ArrayBuffer(headerSize + perColorSize * palette.colors.length);
+
+    const blocks = palette.colors.map((color) => {
+      const name = (color.name || '').trim() || `#${color.hex}`;
+      const charCount = name.length + 1; // includes terminator
+      const blockLength = 2 + charCount * 2 + 4 + 12 + 2; // name length + name chars + mode + floats + type
+      return { color, name, charCount, blockLength };
+    });
+
+    const totalSize =
+      headerSize +
+      blocks.reduce((sum, block) => sum + 2 + 4 + block.blockLength, 0); // type + length + payload
+
+    const buffer = new ArrayBuffer(totalSize);
     const view = new DataView(buffer);
     let offset = 0;
 
@@ -186,7 +205,7 @@ Columns: 0
     view.setUint32(offset, palette.colors.length, false);
     offset += 4;
 
-    palette.colors.forEach((color) => {
+    blocks.forEach(({ color, name, charCount, blockLength }) => {
       // Block type
       view.setUint16(offset, blockTypeColor, false);
       offset += 2;
@@ -195,12 +214,11 @@ Columns: 0
       offset += 4;
 
       // Color name length (UTF-16 units, including terminator)
-      view.setUint16(offset, 7, false);
+      view.setUint16(offset, charCount, false);
       offset += 2;
 
-      const hex = color.hex.toLowerCase();
-      for (let i = 0; i < hex.length; i++) {
-        view.setUint16(offset, hex.charCodeAt(i), false);
+      for (let i = 0; i < name.length; i++) {
+        view.setUint16(offset, name.charCodeAt(i), false);
         offset += 2;
       }
       // String terminator
