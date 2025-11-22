@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPL to ASE Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Palette toolkit</p>
+        <h1>Convert GIMP .gpl palettes to Adobe .ase — right in your browser.</h1>
+        <p class="lede">Drop a .gpl file to preview colors and download an .ase without installs or uploads.</p>
+        <div class="actions">
+          <button class="primary" id="pickFile">Choose .gpl file</button>
+          <button class="ghost" id="loadSample">Try sample palette</button>
+          <a class="secondary" href="https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/#50577409_24374" target="_blank" rel="noreferrer">ASE format reference</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel drop-panel">
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept=".gpl" />
+          <div class="drop-copy">
+            <p class="label">Drop your .gpl here or click to browse</p>
+            <p class="hint">No uploads. Everything runs locally in this tab.</p>
+          </div>
+        </div>
+        <div class="status" id="status">Waiting for a .gpl file…</div>
+        <div class="meta">
+          <span id="fileName">No file selected</span>
+          <span id="colorCount"></span>
+        </div>
+        <div class="action-row">
+          <button class="primary" id="downloadBtn" disabled>Download .ase</button>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-header">
+          <div>
+            <p class="label">Palette preview</p>
+            <h2 id="paletteName">—</h2>
+          </div>
+          <div class="mini-actions">
+            <button class="ghost" id="copyHexes" disabled>Copy hex values</button>
+          </div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
