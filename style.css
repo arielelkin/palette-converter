@@ -95,6 +95,44 @@ main {
   backdrop-filter: blur(12px);
 }
 
+.mode-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.pill-group {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.pill.active {
+  background: rgba(125, 211, 252, 0.22);
+  border-color: var(--accent);
+  color: #0b1021;
+  transform: translateY(-1px);
+}
+
+.mode-hint {
+  color: var(--muted);
+  font-weight: 600;
+}
+
 .drop-panel .drop-zone {
   border: 1.5px dashed rgba(255, 255, 255, 0.35);
   border-radius: 14px;

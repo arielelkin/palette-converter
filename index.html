@@ -10,11 +10,11 @@
   <div class="page">
     <header class="hero">
       <div>
-        <p class="eyebrow">GPL to ASE palette converter</p>
-        <h1>Convert GIMP .gpl palettes to Adobe .ase — right in your browser.</h1>
-        <p class="lede">Drop a .gpl file to preview colors and download an .ase without installs or uploads. Based on <a href>https://github.com/solarstrings/GPL2ASE</a></p>
+        <p class="eyebrow">GPL / ASE palette converter</p>
+        <h1>Convert between GIMP .gpl and Adobe .ase palettes — right in your browser.</h1>
+        <p class="lede">Drop a .gpl file to preview colors and download an .ase without installs or uploads. Based on <a href="https://github.com/solarstrings/GPL2ASE" target="_blank" rel="noreferrer">https://github.com/solarstrings/GPL2ASE</a>.</p>
         <div class="actions">
-          <button class="primary" id="pickFile">Choose .gpl file</button>
+          <button class="primary" id="pickFile">Choose file</button>
           <button class="ghost" id="loadSample">Try sample palette</button>
           <a class="secondary" href="https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/#50577409_24374" target="_blank" rel="noreferrer">ASE format reference</a>
         </div>
@@ -23,11 +23,21 @@
 
     <main>
       <section class="panel drop-panel">
+        <div class="panel-header mode-header">
+          <div>
+            <p class="label">Conversion mode</p>
+            <div class="pill-group">
+              <button class="pill active" id="modeGplAse">GPL → ASE</button>
+              <button class="pill" id="modeAseGpl">ASE → GPL</button>
+            </div>
+          </div>
+          <div class="mode-hint" id="modeHint">Input: .gpl · Output: .ase</div>
+        </div>
         <div class="drop-zone" id="dropZone">
           <input type="file" id="fileInput" accept=".gpl" />
           <div class="drop-copy">
-            <p class="label">Drop your .gpl here or click to browse</p>
-            <p class="hint">No uploads. Everything runs locally in this tab.</p>
+            <p class="label" id="dropLabel">Drop your .gpl here or click to browse</p>
+            <p class="hint" id="dropHint">No uploads. Everything runs locally in this tab.</p>
           </div>
         </div>
         <div class="status" id="status">Waiting for a .gpl file…</div>
