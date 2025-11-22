@@ -159,11 +159,15 @@ Columns: 0
       const nameEl = document.createElement('span');
       nameEl.className = 'name';
       nameEl.textContent = color.name;
-      const metaEl = document.createElement('span');
-      metaEl.className = 'rgb';
-      metaEl.textContent = `#${color.hex} · ${color.r}, ${color.g}, ${color.b}`;
+      const hexEl = document.createElement('span');
+      hexEl.className = 'hex';
+      hexEl.textContent = `#${color.hex}`;
+      const rgbEl = document.createElement('span');
+      rgbEl.className = 'rgb';
+      rgbEl.textContent = `${color.r}, ${color.g}, ${color.b}`;
       info.appendChild(nameEl);
-      info.appendChild(metaEl);
+      info.appendChild(hexEl);
+      info.appendChild(rgbEl);
 
       swatch.appendChild(chip);
       swatch.appendChild(info);

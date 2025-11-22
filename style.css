@@ -239,7 +239,7 @@ button.secondary {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 6px;
   color: var(--text);
   font-weight: 700;
 }
@@ -248,10 +248,21 @@ button.secondary {
   font-size: 14px;
 }
 
+.swatch .hex {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .swatch .rgb {
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
+}
+
+.swatch .spacer {
+  display: block;
+  height: 6px;
 }
 
 .mini-actions button {
